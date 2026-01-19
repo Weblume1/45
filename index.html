@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kensington Roastery | Singapore</title>
+    <style>
+        :root {
+            --bg-color: #fdfcf8;
+            --text-color: #1a1a1a;
+            --accent-color: #c4a078;
+            --font-serif: 'Times New Roman', Times, serif;
+            --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            line-height: 1.8;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-logo {
+            width: 60px;
+            height: auto;
+            margin-bottom: 5px;
+        }
+
+        .logo-text {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .nav-links {
+            display: flex; gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* --- HERO --- */
+        header {
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        /* --- SECTIONS --- */
+        .section-padding { padding: 100px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        .text-center { text-align: center; }
+        .section-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-color); font-weight: bold; margin-bottom: 15px; display: block; }
+        h2 { font-family: var(--font-serif); font-size: 2.8rem; font-weight: 400; margin-bottom: 30px; }
+
+        /* --- MENU --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .menu-item { margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px dotted #ddd; }
+        .menu-header { display: flex; justify-content: space-between; font-family: var(--font-serif); font-size: 1.3rem; }
+        .menu-price { font-weight: bold; font-family: var(--font-sans); font-size: 1rem; }
+        .menu-desc { font-size: 0.9rem; color: #666; font-style: italic; }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 10px;
+            background: #fff;
+        }
+        .gallery-item { height: 300px; background-size: cover; background-position: center; }
+
+        /* --- REVIEWS --- */
+        .reviews-section { background: #fff; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+        .review-card { font-style: italic; font-family: var(--font-serif); font-size: 1.2rem; }
+
+        /* --- VISIT & HOURS --- */
+        .visit-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .hours-list { list-style: none; margin-top: 20px; }
+        .hours-list li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+
+        /* --- BUTTONS --- */
+        .btn-black {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 40px;
+        }
+        .btn-black:hover { background: var(--accent-color); }
+
+        .btn-whatsapp {
+            background: #25D366;
+            margin-top: 20px;
+        }
+        .btn-whatsapp:hover { background: #128C7E; }
+
+        /* --- FOOTER --- */
+        footer { background: #000; color: #fff; padding: 80px 0; text-align: center; }
+        .footer-logo { width: 50px; filter: invert(1); margin-bottom: 20px; }
+
+        @media (max-width: 768px) {
+            .visit-container, .menu-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <img src="Logo.jpg" alt="Logo" class="main-logo">
+            <div class="logo-text">KENSINGTON<br>ROASTERY</div>
+        </div>
+        <div class="nav-links">
+            <a href="#about">Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#journal">Journal</a>
+            <a href="#visit">Location</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Roast Good.<br>Brew Good.</h1>
+        <p style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem; font-weight: bold;">Singapore Flagship</p>
+    </header>
+
+    <section id="about" class="section-padding container text-center">
+        <span class="section-tag">Since 2014</span>
+        <h2>The Kensington Standard</h2>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: #444;">At Kensington Roastery, we stripped away the noise. We believe coffee doesn’t need to be complicated to be exceptional—it just needs to be honest. From the high-altitude soils of Ethiopia to the volcanic regions of El Salvador, we source beans that tell a story. We roast in small batches at Jalan Lokam to preserve the integrity of the bean, ensuring every cup is exactly what nature intended.</p>
+    </section>
+
+    <section id="menu" class="section-padding" style="background: #fff;">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">On the Bar</span>
+                <h2>The Coffee List</h2>
+            </div>
+            
+            <div class="menu-grid">
+                <div>
+                    <h3 style="font-family: var(--font-serif); border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 30px;">Roaster's Choice</h3>
+                    <div class="menu-item">
+                        <div class="menu-header"><span>Ares Blend</span><span class="menu-price">$15</span></div>
+                        <div class="menu-desc">Medium Roast | Dark Chocolate, Hazelnut</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header"><span>Ethiopia, Yirgacheffe</span><span class="menu-price">$14</span></div>
+                        <div class="menu-desc">Light/Medium | Apple, Bergamot, Strawberry</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header"><span>China, Yunan (Reserve)</span><span class="menu-price">$23</span></div>
+                        <div class="menu-desc">Peach, Osmanthus Honey, Oolong</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-family: var(--font-serif); border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 30px;">The Kitchen</h3>
+                    <div class="menu-item">
+                        <div class="menu-header"><span>Sourdough Toast</span><span class="menu-price">$8</span></div>
+                        <div class="menu-desc">Served with cultured butter and seasonal jam</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header"><span>Avocado & Dukkah</span><span class="menu-price">$14</span></div>
+                        <div class="menu-desc">Smashed avocado, feta, and house-made dukkah</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header"><span>Butter Croissant</span><span class="menu-price">$6</span></div>
+                        <div class="menu-desc">Baked fresh daily in-house</div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="Menu.pdf" download class="btn-black">Download Full Menu PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reviews-section">
+        <div class="container text-center">
+            <span class="section-tag">What They Say</span>
+            <div class="review-card">
+                "The best specialty roast in Singapore. The China Yunan reserve is a game changer."
+                <p style="font-family: var(--font-sans); font-size: 0.8rem; font-style: normal; margin-top: 10px; font-weight: bold;">— LOCAL GOOGLE REVIEW</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="journal" class="section-padding container">
+        <div class="text-center">
+            <span class="section-tag">Journal</span>
+            <h2>Recent Notes</h2>
+        </div>
+        <div class="menu-grid" style="margin-top: 40px;">
+            <div style="border-left: 1px solid #eee; padding-left: 20px;">
+                <span class="section-tag" style="font-size: 0.6rem;">Sourcing</span>
+                <h3>High Altitude Harvesting</h3>
+                <p style="font-size: 0.9rem; color: #666;">Why we choose beans grown above 1,800 MASL for our Reserve series.</p>
+            </div>
+            <div style="border-left: 1px solid #eee; padding-left: 20px;">
+                <span class="section-tag" style="font-size: 0.6rem;">Schedule</span>
+                <h3>Freshly Roasted</h3>
+                <p style="font-size: 0.9rem; color: #666;">Our drums turn every Tuesday and Thursday at Jalan Lokam. Freshness guaranteed.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-grid">
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600');"></div>
+    </section>
+
+    <section id="visit" class="section-padding" style="background: #fff;">
+        <div class="container">
+            <div class="visit-container">
+                <div>
+                    <span class="section-tag">Visit Us</span>
+                    <h2>Jalan Lokam</h2>
+                    <p>Our flagship roastery and espresso bar is located at 2 Jln Lokam. Come for the coffee, stay for the conversation.</p>
+                    <ul class="hours-list">
+                        <li><span>Monday - Friday</span> <span>07:30 - 16:30</span></li>
+                        <li><span>Saturday</span> <span>08:30 - 17:00</span></li>
+                        <li><span>Sunday</span> <span>08:30 - 16:00</span></li>
+                    </ul>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=2+Jln+Lokam+Singapore+537846" target="_blank" class="btn-black">Get Directions</a>
+                        <a href="https://wa.me/6512345678?text=Hi%20Kensington%20Roastery,%20I'd%20like%20to%20make%20an%20enquiry." target="_blank" class="btn-black btn-whatsapp">Chat on WhatsApp</a>
+                    </div>
+                </div>
+                <div style="height: 400px; overflow: hidden; border: 1px solid #ddd;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d3988.751624647313!2d103.88241517472445!3d1.3434316986440536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da16bd83346f83%3A0x1ec6c00e949b4ead!2s2%20Jln%20Lokam%2C%20Singapore%20537846!5e0!3m2!1sen!2ssg!4v1711234567890!5m2!1sen!2ssg" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <img src="Logo.jpg" alt="Logo" class="footer-logo">
+            <p style="color: #666; font-size: 0.8rem; letter-spacing: 2px;">© 2026 KENSINGTON ROASTERY SINGAPORE</p>
+        </div>
+    </footer>
+
+</body>
+</html>
